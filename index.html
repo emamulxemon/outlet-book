@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Outlet Book</title>
-<meta name="description" content="Daily reports, leave, expenses and staff check-in for the outlets.">
+<html lang="en"><head><meta charset="utf-8"><title>M/S Eunus Traders</title>
+<meta name="description" content="M/S Eunus Traders: daily reports, leave, expenses, targets and staff check-in for the outlets.">
 <meta name="theme-color" content="#1d2433">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon-48.png">
@@ -38,7 +38,7 @@ label{display:block;font-weight:600;font-size:15px}label small,.bn{font-weight:4
 @media(max-width:700px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:120px;font-size:20px}}
 </style>
 <main id="login" class="wrap">
-  <div><h1>Outlet Book</h1><p>Choose your outlet and enter your PIN. <span class="bn">আপনার আউটলেট বেছে পিন দিন।</span></p></div>
+  <div><h1>M/S Eunus Traders</h1><p>Choose your outlet and enter your PIN. <span class="bn">আপনার আউটলেট বেছে পিন দিন।</span></p></div>
   <div class="doors" id="doors">
     <button type="button" class="door" data-o="Shapleza">Shapleza<span>শাপলেজা</span></button><button type="button" class="door" data-o="Charduani">Charduani<span>চরদুয়ানী</span></button>
     <button type="button" class="door" data-o="Nachnapara">Nachnapara<span>নাচনাপাড়া</span></button><button type="button" class="door" data-o="Emon">Emon<span>All outlets</span></button>
@@ -92,7 +92,7 @@ button.ld{position:relative;color:transparent!important;pointer-events:none}butt
 @media (prefers-reduced-motion:reduce){#busy{background:var(--o);opacity:.7}button.ld::after{border-color:var(--o)}}
 </style>
 <div id="app" hidden>
-  <header><div class="wrap"><h1 id="ttl"></h1><button type="button" id="out">Lock</button></div></header>
+  <header><div class="wrap"><h1 id="ttl"></h1><button type="button" id="bell" hidden>Turn on notifications</button><button type="button" id="out">Lock</button></div></header>
   <nav aria-label="Pages"><div class="wrap" id="nav"></div></nav>
   <div id="prac" hidden><div class="wrap">Practice until 31 December. Real reports start on 1 January 2027. <span class="bn">এখন অনুশীলন চলছে।</span></div></div>
   <main class="wrap" id="view"></main>
@@ -139,10 +139,11 @@ $('pinf').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('go')
   catch(x){$('pine').textContent='No connection. Check the internet and try again.'}finally{busy=false;wait(false);$('go').classList.remove('ld');$('go').textContent='Open'}};
 function show(){$('login').hidden=true;$('app').hidden=false;idle=Date.now()}
 $('out').onclick=()=>lock();
+$('bell').onclick=()=>{if(!busy)pushOn()};
 for(const n of ['input','click','keydown'])document.addEventListener(n,()=>idle=Date.now());
 setInterval(()=>{if(me&&!$('app').hidden&&Date.now()-idle>6e5)lock('Locked after 10 minutes. Enter your PIN.')},15000);
 const TABS=()=>me.role==='owner'?[['home','All outlets'],['nt','Notices & targets'],['staff','Staff'],['mo','Mother account'],['as','Assets']]:[['rep','Daily report'],['ci','Check-in'],['ex','Expenses'],...(me.mother?[['mo','Mother account']]:[]),['as','Assets']];
-function start(){document.body.dataset.o=me.login;$('ttl').innerHTML=me.role==='owner'?`All outlets<small>${nice(S.today)}</small>`:`${E(me.login)}<small>${E(me.name)}, ${nice(S.today)}</small>`;$('prac').hidden=!S.practice;tab=TABS()[0][0];if(me.role!=='owner')fill(S.day);show();draw()}
+function start(){bell();setTimeout(pushRefresh,1500);document.body.dataset.o=me.login;$('ttl').innerHTML=me.role==='owner'?`All outlets<small>${nice(S.today)}</small>`:`${E(me.login)}<small>${E(me.name)}, ${nice(S.today)}</small>`;$('prac').hidden=!S.practice;tab=TABS()[0][0];if(me.role!=='owner')fill(S.day);show();draw()}
 function draw(){const w=me.role==='owner'?S.wait.length:0;
   $('nav').innerHTML=TABS().map(([k,t])=>`<button type="button" data-t="${k}"${k===tab?' aria-current="page"':''}>${t}${w&&(k==='ex'||k==='home')?` (${w})`:''}</button>`).join('');
   $('view').innerHTML=topM()+{rep:vRep,ci:vCi,ex:vEx,mo:vMo,as:vAs,home:vHome,staff:vStaff,nt:vNt}[tab]();if(tab==='rep')paint();label()}
@@ -259,6 +260,25 @@ function vNt(){const O=['Shapleza','Charduani','Nachnapara'],nt=S.nt||[],T0=(S.t
   <section><h2 style="margin-bottom:10px">On the board now</h2>${nt.length?nt.map(n=>`<div class="ntc"><p>${E(n.text)}</p><div class="meta"><span class="sm">${nice(n.d)}, ${n.to==='All'?'all outlets':E(n.to)}${n.until?`, until ${nice(n.until)}`:''}</span><button type="button" data-unnt="${E(n.id)}">Remove</button></div><div class="sm">${(n.to==='All'?O:[n.to]).map(o=>n.seen.includes(o)?`<span class="goodt">✓ ${o}</span>`:`${o}: not seen yet`).join(' · ')}</div></div>`).join(''):'<p>No notices on the board.</p>'}</section></div>
   <div class="col"><form id="tgf" novalidate>${slip('s3','t1','Targets','টার্গেট',`<label>Outlet<select name="o" id="tgo">${opt(O,TO)}</select></label><div class="two"><label>From<input name="from" type="date" value="${T0?T0.from:Y+'-01-01'}"></label><label>To<input name="to" type="date" value="${T0?T0.to:Y+'-12-31'}"></label><label>New deposit <small>like 4 crore</small><input name="dep" id="tgd" autocomplete="off" value="${T0&&T0.dep?f(T0.dep):''}"></label><label>New accounts<input name="acc" inputmode="numeric" autocomplete="off" value="${T0&&T0.acc?T0.acc:''}"></label></div><p class="sm" id="tgdw">${T0&&T0.dep?tgw(String(T0.dep)):''}</p><p class="sm">Counted from the From date: how much the total deposit grew, and how many accounts were opened. Each outlet sees only its own target. Write 0 in both to remove a target.</p><div><button class="main">Save target</button></div>`)}</form>
   ${S.out.map(x=>`<div data-o="${E(x.o)}">${x.tg?tgBox(x.tg,x.o):`<section class="tgt"><h2>${E(x.o)}</h2><p class="sm">No target set.</p></section>`}</div>`).join('')}</div></div>`}
+/* notifications (Firebase Cloud Messaging): only on the app's own web address, not inside Google */
+const FB={apiKey:'AIzaSyCsccDQlph3YWGF8XnuCgHK0nexP2-JWs8',authDomain:'eunus-traders.firebaseapp.com',projectId:'eunus-traders',storageBucket:'eunus-traders.firebasestorage.app',messagingSenderId:'65617404713',appId:'1:65617404713:web:22262ab66dcaefb510cd38'},VAPID='BPWEsKBYeeIaU0VrahIhgENX3IDBq2sO4w5PG6-wt83-L19uNYtzs-HotZ4vvOIzesZ6xk58ZmDb9WEYneIuddY',FBV='12.6.0';
+const canPush=()=>!GAS&&typeof isSecureContext!=='undefined'&&isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const pkey=()=>'ob-push-'+me.login;let FBM=null;
+async function fbToken(){if(!FBM){const a=await import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`),m=await import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-messaging.js`);if(!(await m.isSupported()))throw Error('this browser cannot get notifications');FBM={m,g:m.getMessaging(a.initializeApp(FB))}}
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;return FBM.m.getToken(FBM.g,{vapidKey:VAPID,serviceWorkerRegistration:reg})}
+const devName=()=>{const u=navigator.userAgent;return (/Android/.test(u)?'Android phone':/iPhone|iPad/.test(u)?'iPhone':/Windows/.test(u)?'Windows computer':/Mac OS/.test(u)?'Mac':'Device')+', '+(/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Firefox/.test(u)?'Firefox':/Safari/.test(u)?'Safari':'browser')};
+function bell(){const b=$('bell');if(!canPush()){b.hidden=true;return}b.hidden=false;let on=false;try{on=Notification.permission==='granted'&&!!localStorage.getItem(pkey())}catch(e){}b.textContent=on?'Notifications on ✓':'Turn on notifications';b.title=on?'Tap to send a test to this device':'Get alerts on this device'}
+async function pushOn(){if(!canPush()){toast('This browser cannot get notifications. Use Chrome or Edge.');return}
+  if(Notification.permission==='denied'){toast('Notifications are blocked for this app. Click the icon left of the web address, set Notifications to Allow, then try again.');return}
+  const b=$('bell');busy=true;b.classList.add('ld');wait(true);
+  try{if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){toast('Notifications were not allowed.');return}
+    const t=await fbToken();if(!t)throw Error('no device code');
+    const r=await raw('api',me.token,'push',{token:t,dev:devName(),test:1});if(r.err){toast(r.err==='LOGIN'?'Enter your PIN again, then tap once more.':r.err);return}
+    try{localStorage.setItem(pkey(),t)}catch(e){}toast('Notifications are on for this device. A test is on its way.')}
+  catch(e){toast('Could not turn on notifications: '+(e&&e.message||e))}
+  finally{busy=false;b.classList.remove('ld');wait(false);bell()}}
+/* each sign-in quietly tells the server that this device is still here (the device code can change) */
+async function pushRefresh(){try{if(!me||!canPush()||Notification.permission!=='granted'||!localStorage.getItem(pkey()))return;const t=await fbToken();if(t){await raw('api',me.token,'push',{token:t,dev:devName()});localStorage.setItem(pkey(),t)}}catch(e){}}
 /* check-in with a QR code */
 const isDemo=typeof DEMO_NOW!=='undefined';
 const hmTxt=h=>{const m=/^(\d\d?):(\d\d)$/.exec(h||'');if(!m)return'';const H=+m[1];return `${H%12||12}:${m[2]} ${H<12?'am':'pm'}`};
@@ -279,7 +299,7 @@ function kDraw(k){document.body.dataset.o=k.o;const st=x=>x.leave&&!x.in?`<span 
   <div><h2>Today${k.work?'':' (day off)'}</h2><table class="kt"><tbody>${k.list.map(x=>`<tr><td><b>${E(x.n)}</b></td><td>${x.in?hmTxt(x.in):''}</td><td>${st(x)}</td></tr>`).join('')}</tbody></table>${k.nt&&k.nt.length?`<div class="board" style="margin-top:20px"><h2>Notice <span class="bn">নোটিশ</span></h2>${k.nt.map(n=>`<div class="ntc"><p>${E(n.text)}</p><span class="sm">${nice(n.d)}</span></div>`).join('')}</div>`:''}</div></div>`}
 $('kiosk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.kclose){clearInterval(KT);try{localStorage.removeItem('ob-kiosk')}catch(x){}$('kiosk').hidden=true;$('kiosk').innerHTML='';document.body.dataset.o=who||'Emon';lock()}else if(b.dataset.kdemo)ciStart(b.dataset.kdemo)};
 const devId=()=>{try{let d=localStorage.getItem('ob-dev');if(!d){d=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('ob-dev',d)}return d}catch(e){return ''}};
-const ciWrap=b=>`<div class="cih"><span>Outlet Book</span><b>${E(CI&&CI.o||'')}</b></div><div class="cib">${b}</div>${isDemo?`<p class="sm" style="text-align:center;margin-top:14px"><button type="button" data-cidemo="back">Demo: back to the outlet screen</button> <button type="button" data-cidemo="phone">Demo: use another phone</button></p>`:''}`;
+const ciWrap=b=>`<div class="cih"><span>M/S Eunus Traders</span><b>${E(CI&&CI.o||'')}</b></div><div class="cib">${b}</div>${isDemo?`<p class="sm" style="text-align:center;margin-top:14px"><button type="button" data-cidemo="back">Demo: back to the outlet screen</button> <button type="button" data-cidemo="phone">Demo: use another phone</button></p>`:''}`;
 function ciMsg(t,bad){$('ci').innerHTML=ciWrap(`<p class="big${bad?' badt':''}">${E(t)}</p>`)}
 async function ciStart(tok){$('login').hidden=true;$('app').hidden=true;$('kiosk').hidden=true;$('ci').hidden=false;CI={tok,dev:devId()};ciMsg('Opening…');
   let r;try{r=await raw('ciPage',tok,CI.dev)}catch(e){return ciMsg('No internet. Turn on mobile data or Wi-Fi and scan again.',1)}

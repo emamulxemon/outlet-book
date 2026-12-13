@@ -1,7 +1,7 @@
 {
- "name": "Outlet Book",
- "short_name": "Outlet Book",
- "description": "Daily reports, leave, expenses and staff check-in for the outlets.",
+ "name": "M/S Eunus Traders",
+ "short_name": "Eunus Traders",
+ "description": "M/S Eunus Traders: daily reports, leave, expenses, targets and staff check-in for the outlets.",
  "id": "./",
  "start_url": "./",
  "scope": "./",
