@@ -119,6 +119,55 @@ td select{width:auto;height:44px}.st td:first-child,.st .l{white-space:nowrap}
   .tot{gap:10px}.tot>div{flex:1 1 140px;padding:12px 14px}.tot>div:first-child{flex-basis:100%}.tot .fig{font-size:21px}
   .send{bottom:calc(var(--nav) + 8px + env(safe-area-inset-bottom))}#toast{bottom:calc(var(--nav) + 96px + env(safe-area-inset-bottom))}
 }
+
+/* target dashboard */
+.dash{display:grid;gap:16px}.dash>.seg{justify-self:start}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 1px 2px #14202b0a;min-width:0}
+.dcard h3{font-size:16px;line-height:1.3;font-weight:700;margin:0}.dcard .dl{border:0;padding:0;align-items:baseline;flex-wrap:wrap;gap:4px 16px}.dcard .dl h2{flex:1 1 300px}.dcard .dl h3{flex:1 1 230px}
+.dash .cols{gap:16px}
+.kts{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.kts:has(.kt:nth-child(3):last-child){grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){.kts,.kts:has(.kt:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.kts,.kts:has(.kt:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}}
+.kt{border:1px solid var(--line2);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start;background:#fbfcfd}
+.kl{font-size:14px;color:var(--mut);font-weight:500}
+.kv{font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--ink)}.kvs{font-size:15px;font-weight:500;letter-spacing:0;color:var(--mut)}
+.kt.hero .kv{font-size:52px;line-height:1.05}
+.ks{font-size:14px;color:var(--mut)}.ks b{color:var(--ink)}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--ot);margin:6px 0 4px}
+.meter i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--o)}.meter i[style^="width:0%"]{display:none}
+.meter b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--ink)}
+.meter.tm{background:var(--line2)}.meter.tm i{background:#8a96a3}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.3}.st svg{width:17px;height:17px;flex:none}
+.st.ok{color:var(--good)}.st.bad{color:var(--bad)}.st.wait{color:var(--mut)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%}
+.seg button{border:0;background:none;min-height:40px;padding:6px 14px;border-radius:9px;font-weight:600;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ot);color:var(--ink)}.seg button:hover{color:var(--ink)}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);align-items:center}.lgd span{display:inline-flex;align-items:center;gap:6px}
+.lk{display:inline-block;flex:none;width:18px;height:0;border-top:2px solid var(--o)}.lk.dsh{border-top:1.5px dashed var(--mut)}
+.chart{position:relative;margin-top:10px;border-radius:8px;outline-offset:4px;touch-action:pan-y}
+.chart svg{display:block;overflow:visible}
+.chart text{font:12px Inter,system-ui,sans-serif;fill:var(--mut);font-variant-numeric:tabular-nums}
+.chart .lv{font-weight:600;fill:var(--ink)}
+.chart .gl{stroke:var(--line2);stroke-width:1}.chart .ax{stroke:#d5dbe1;stroke-width:1}
+.chart .ref{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+.chart .act{stroke:var(--o);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.chart .area{fill:var(--o);fill-opacity:.1}
+.chart .cdot{fill:var(--o);stroke:#fff;stroke-width:2}
+.chart .xh{stroke:#8a96a3;stroke-width:1}
+.tip{position:absolute;z-index:4;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px #14202b24;padding:8px 12px;font-size:13px;line-height:1.35;white-space:nowrap;display:grid;gap:3px}
+.tip[hidden]{display:none}.tip .th{color:var(--mut);font-weight:500}
+.tip .tr{display:flex;align-items:center;gap:8px}.tip .tr b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}.tip .tr span{color:var(--mut)}
+.hbars{display:grid;gap:6px;margin-top:12px;position:relative}
+.hb{display:grid;grid-template-columns:minmax(96px,34%) minmax(0,1fr);gap:10px;align-items:center;border-radius:8px;padding:3px 6px;margin:0 -6px;outline-offset:1px}
+.hb:hover,.hb:focus-visible{background:var(--line2)}
+.hn{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hn small{font-weight:400;font-size:13px;color:var(--mut)}
+.hr{display:flex;align-items:center;gap:8px;min-height:26px}
+.hr i{flex:none;height:16px;width:calc((100% - 104px)*var(--q));min-width:3px;border-radius:0 4px 4px 0;background:var(--o)}.hr i[hidden]{display:none}
+.hr b{font-size:14px;font-weight:600}
+.dtab summary{cursor:pointer;font-weight:600;min-height:28px}.dtab[open] summary{margin-bottom:8px}
+@media(max-width:760px){.dcard{padding:14px}.kt.hero .kv{font-size:48px}#nav .sh{white-space:nowrap}#nav:has(button:nth-child(7)) button{font-size:10.5px;letter-spacing:-.01em}}
+@media(max-width:520px){.hn{white-space:normal;line-height:1.25}.hn small{display:block}}
 </style>
 <style>
 #scan{position:fixed;inset:0;z-index:30;background:#000;color:#fff;display:grid;grid-template-rows:1fr auto}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scf{position:relative;align-self:center;justify-self:center;width:min(70vw,320px);aspect-ratio:1;border:3px solid #fff;border-radius:22px;box-shadow:0 0 0 100vmax #00000073}.scb{position:relative;background:#14202bf2;padding:16px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px;text-align:center}.scb .bn{color:#cfd8e0}.scb button{justify-self:center;min-width:160px}
@@ -204,16 +253,16 @@ $('bell').onclick=()=>{if(!busy)pushOn()};
 for(const n of ['input','click','keydown'])document.addEventListener(n,()=>idle=Date.now());
 setInterval(()=>{if(me&&!$('app').hidden&&Date.now()-idle>6e5)lock('Locked after 10 minutes. Enter your PIN.')},15000);
 const ic=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const IC={pf:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',nt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',mo:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/>',as:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',rep:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',ci:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/>',ex:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.2-7 8-7s7 2.6 8 7"/>',lv:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'};
+const IC={dash:'<path d="M4 4v16h16"/><path d="M7.5 15l3.5-4 3 2.5 5-6.5"/>',pf:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',nt:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',mo:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M16 14.5h2"/>',as:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',rep:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',ci:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/>',ex:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.4 4.2-7 8-7s7 2.6 8 7"/>',lv:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',team:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'};
 const LOGO=(n=34)=>`<svg class="logo" width="${n}" height="${n}" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0b6e5f"/><rect x="9" y="18" width="5" height="9" rx="1.5" fill="#fff"/><rect x="15.5" y="13" width="5" height="14" rx="1.5" fill="#fff"/><rect x="22" y="8" width="5" height="19" rx="1.5" fill="#fff"/></svg>`;
-const TABS=()=>me.role==='staff'?[['me','My page','Me'],['lv','Leave','Leave'],['pf','My profile','Profile']]:me.role==='owner'?[['home','All outlets','Home'],['nt','Notices & targets','Notices'],['staff','Staff','Staff'],['mo','Mother account','Mother'],['as','Assets','Assets']]:[['rep','Daily report','Report'],['ci','Check-in','Check-in'],['ex','Expenses','Expenses'],['team','Team & leave','Team'],...(me.mother?[['mo','Mother account','Mother']]:[]),['as','Assets','Assets']];
+const TABS=()=>me.role==='staff'?[['me','My page','Me'],['dash','Target dashboard','Target'],['lv','Leave','Leave'],['pf','My profile','Profile']]:me.role==='owner'?[['home','All outlets','Home'],['dash','Target dashboards','Targets'],['nt','Notices & targets','Notices'],['staff','Staff','Staff'],['mo','Mother account','Mother'],['as','Assets','Assets']]:[['rep','Daily report','Report'],['dash','Target dashboard','Target'],['ci','Check-in','Check-in'],['ex','Expenses','Expenses'],['team','Team & leave','Team'],...(me.mother?[['mo','Mother account','Mother']]:[]),['as','Assets','Assets']];
 const longDay=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 function start(){bell();setTimeout(pushRefresh,1500);document.body.dataset.o=me.role==='staff'?me.o:me.login;$('who').innerHTML=me.role==='owner'?'M/S Eunus Traders':`<i class="dot"></i>${E(me.role==='staff'?me.name:on(me.login))}`;$('who2').textContent=me.role==='owner'?'Emon · all outlets':me.role==='staff'?`${me.j} · ${on(me.o)}`:`${me.name} · M/S Eunus Traders`;$('prac').hidden=!S.practice;tab=TABS()[0][0];LF=null;if(me.role==='manager')fill(S.day);show();draw()}
 function draw(){if(S&&S.L&&S.L.lim&&!S.L.lim.all)S.L.lim.all=15;const cnt=k=>k==='home'?S.wait.length+lvw().length:k==='team'?(S.lvr||[]).filter(x=>x.st==='Waiting for manager'&&x.n!==me.name).length:0;
   $('nav').innerHTML=TABS().map(([k,t,sh])=>`<button type="button" data-t="${k}"${k===tab?' aria-current="page"':''}>${ic(IC[k])}<span class="lg">${t}</span><span class="sh" aria-hidden="true">${sh}</span>${cnt(k)?`<span class="cnt" aria-label="${cnt(k)} waiting">${cnt(k)}</span>`:''}</button>`).join('');
   const cur=TABS().find(x=>x[0]===tab);$('ttl').textContent=cur?cur[1]:'';const sent=me.role==='owner'?S.out.filter(x=>x.sent).length:0;
   $('sub').textContent=longDay(S.today)+(me.role==='owner'&&tab==='home'?` · ${sent} of ${S.out.length} reports in today`:'');
-  $('view').innerHTML=topM()+{rep:vRep,ci:vCi,ex:vEx,mo:vMo,as:vAs,home:vHome,staff:vStaff,nt:vNt,me:vMe,lv:vLv,pf:vPf,team:vTeam}[tab]();if(tab==='rep')paint();if($('lfw'))lfInfo();label()}
+  $('view').innerHTML=topM()+{rep:vRep,ci:vCi,ex:vEx,mo:vMo,as:vAs,home:vHome,staff:vStaff,nt:vNt,me:vMe,lv:vLv,pf:vPf,team:vTeam,dash:vDash}[tab]();if(tab==='rep')paint();if(tab==='dash')dashPaint();if($('lfw'))lfInfo();label()}
 function label(){for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}}
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;draw();scrollTo(0,0)}};
 
@@ -273,7 +322,7 @@ $('view').addEventListener('focusout',e=>{const t=e.target,k=t.dataset.k;if(tab!
 $('view').addEventListener('change',async e=>{const t=e.target;if(t.id==='day'){const d=await call('day',{date:t.value});if(d)fill(d);draw()}
   if(t.id==='tgo'){TO=t.value;draw();return}
   if(t.dataset.cond)act('check',{row:+t.dataset.cond,item:t.dataset.item,cond:t.value},'Checked today');if(t.dataset.ass&&t.value)act('check',{row:+t.dataset.ass,item:t.dataset.item,o:t.value},'Outlet saved')});
-$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.kiosk){openKiosk();return}if(D.scan){scanOpen();return}if(D.place){savePlace(b);return}if(D.lvd){act('lvdecide',{id:D.lvd,ok:!!D.ok},D.ok?'Approved':'Not approved');return}if(D.lvc){act('lvcancel',{id:D.lvc},'Request cancelled');return}
+$('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.do){DO=D.do;draw();return}if(D.dr){DR=D.dr;draw();return}if(D.kiosk){openKiosk();return}if(D.scan){scanOpen();return}if(D.place){savePlace(b);return}if(D.lvd){act('lvdecide',{id:D.lvd,ok:!!D.ok},D.ok?'Approved':'Not approved');return}if(D.lvc){act('lvcancel',{id:D.lvc},'Request cancelled');return}
   if(D.gopf){tab='pf';draw();scrollTo(0,0);return}if(D.askname){UN=D.askname;draw();return}if(D.nouse){UN=null;draw();return}if(D.usename){UN=null;act('usename',{n:D.usename,fn:D.fn},'Name changed everywhere');return}
   if(D.mkpins){act('staffpins',{},'PINs made. Open Show staff PINs.');return}if(D.askpin){NP=D.askpin;draw();return}if(D.nonew){NP=null;draw();return}if(D.newpin){NP=null;act('staffpins',{n:D.newpin},'New PIN made for '+D.newpin);return}if(D.unplace){act('unplace',{o:D.unplace},'Location removed. The manager can save it again.');return}
   if(D.seen){act('seen',{id:D.seen},'Thank you. / ধন্যবাদ।');return}if(D.unnt){act('unnotice',{id:D.unnt},'Notice removed');return}
@@ -413,6 +462,95 @@ function vTeam(){const L=S.L.lim,w=S.lvr.filter(x=>x.st==='Waiting for manager'&
   return `<section><h2 style="margin-bottom:10px">Leave requests waiting for you</h2>${w.length?w.map(x=>rqRow(x,dec(x.id),left(x,S.team))).join(''):'<p class="sm">Nothing is waiting. When someone asks for leave, it shows here and on your phone.</p>'}<p class="sm" style="margin-top:6px">After you approve, Emon gives the final yes. Then it is added to the Leave tab by itself, so do not write it in the daily report again. Sudden sick days (within the ${S.L.lim.all} days), absent and late still go in the report. More than ${S.L.lim.all} days is extra leave: the person applies here.</p></section>
   <section class="sec"><h2 style="margin-bottom:10px">Your team in ${S.today.slice(0,4)}</h2><div class="scroll"><table class="stack st"><thead><tr><th>Staff</th><th>Deposit this year</th><th>Accounts this year</th><th>This month</th><th>Leave left</th><th>Extra leave</th><th>Absent / late</th></tr></thead><tbody>${tm.map(x=>`<tr><td>${E(x.n)} <span class="sm">${E(x.j)}</span></td><td class="num">৳${f(x.dy)}</td><td class="num">${x.ay}</td><td class="num">৳${f(x.dm)} · ${x.am}</td><td class="num">${lvL(x)}</td><td class="num">${lvX(x)}</td><td class="num">${x.abs} / ${x.late}</td></tr>`).join('')}</tbody></table></div></section>
   <div class="cols sec"><div class="col">${lvForm()}</div><div class="col"><section><h2 style="margin-bottom:10px">Your own requests</h2>${mine.length?mine.map(x=>rqRow(x,/^Waiting/.test(x.st)?`<button type="button" data-lvc="${E(x.id)}">Cancel</button>`:'')).join(''):'<p class="sm">None yet.</p>'}</section>${done.length?`<section class="sec"><h2 style="margin-bottom:10px">Decided</h2>${done.map(x=>rqRow(x)).join('')}</section>`:''}</div></div>`}
+/* target dashboard: target and achievement for one outlet. Manager and staff see their own outlet; Emon picks the outlet. */
+let DO='',DR='';const CH={};const dRg=t=>DR||(dN(t)>92?'30':'all');
+const ddiff=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5);
+const cpt=n=>{const a=Math.abs(n),r=x=>String(Math.abs(x)<10?Math.round(x*10)/10:Math.round(x));return a>=1e7?r(n/1e7)+'cr':a>=1e5?r(n/1e5)+'L':a>=1e3?r(n/1e3)+'K':String(Math.round(n))};
+const dIC={ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',bad:'<path d="M12 7v6M12 16.8v.2"/><circle cx="12" cy="12" r="9"/>',wait:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>'};
+const dOf=()=>{if(me.role==='owner'){const a=S.out||[];if(!a.some(x=>x.o===DO))DO=(a.find(x=>x.tg)||a[0]||{}).o||'';const x=a.find(x=>x.o===DO)||{};return{o:DO,t:x.tg}}return{o:me.role==='staff'?me.o:me.login,t:S.tg}};
+/* where the outlet should be at the end of day i (0 = first day of the target time): a straight line from 0 to the target */
+const dN=t=>ddiff(t.from,t.to)+1,dSb=(t,k,i)=>t[k]*Math.max(0,Math.min(dN(t),i+1))/dN(t),dVal=(t,k,v)=>k==='dep'?'৳'+f(v):f(v)+' account'+(Math.round(v)===1?'':'s');
+function dStat(t,k){const tg=t[k],dn=t[k+'Done'];if(!(tg>0))return null;
+  if(dn>=tg)return{c:'ok',w:'Target reached'};
+  if(!t.upto)return{c:'wait',w:S.today<t.from?'Starts on '+dly(t.from):'No daily report in this time yet'};
+  const sb=dSb(t,k,ddiff(t.from,t.upto)),gap=k==='dep'?Math.round(sb-dn):Math.ceil(sb-dn-1e-9),ahead=k==='dep'?Math.round(dn-sb):Math.floor(dn-sb+1e-9);
+  if(S.today>t.to)return{c:'bad',w:'Time is over, '+dVal(t,k,tg-dn)+' short'};
+  return gap>0?{c:'bad',w:'Behind by '+dVal(t,k,gap)}:{c:'ok',w:'On track'+(ahead>0?', '+dVal(t,k,ahead)+' ahead':'')}}
+const dSt=s=>s?`<span class="st ${s.c}">${ic(dIC[s.c])}${E(s.w)}</span>`:'';
+const dMeter=(q,m,c='')=>`<div class="meter ${c}" aria-hidden="true"><i style="width:${Math.max(0,Math.min(1,q||0))*100}%"></i>${m>0&&m<1?`<b style="left:${m*100}%"></b>`:''}</div>`;
+function vDash(){const {o,t}=dOf(),own=me.role==='owner';
+  const pick=own?`<div class="seg" role="group" aria-label="Outlet">${(S.out||[]).map(x=>`<button type="button" data-do="${E(x.o)}" aria-pressed="${x.o===o}">${E(on(x.o))}</button>`).join('')}</div>`:'';
+  if(!t)return `<div class="dash">${pick}<section class="dcard" data-o="${E(o)}"><h2>${E(on(o))}</h2><p class="sm" style="margin:6px 0 0">No target is set for this outlet yet.${own?'':' Emon sets the target. When he does, it shows here.'}</p>${own?`<p style="margin:12px 0 0"><button type="button" class="main" data-gont="${E(o)}">Set a target</button></p>`:''}</section></div>`;
+  const N=dN(t),ui=t.upto?ddiff(t.from,t.upto):-1,mk=ui>=0&&ui<N-1?(ui+1)/N:0,ks=['dep','acc'].filter(k=>t[k]>0),hero=ks[0];
+  const dl=Math.max(0,t.dep-t.depDone),al=Math.max(0,t.acc-t.accDone),gone=Math.max(0,Math.min(N,ddiff(t.from,S.today)+1));
+  const tile=k=>{const q=t[k+'Done']/t[k],big=k===hero;return `<div class="kt${big?' hero':''}"><span class="kl">${k==='dep'?'New deposit':'New accounts'}</span><b class="kv">${pct(t[k+'Done'],t[k])}%</b>
+    <span class="ks"><b class="num">${k==='dep'?'৳'+f(t.depDone):f(t.accDone)}</b> of ${k==='dep'?'৳'+f(t.dep):f(t.acc)+' accounts'}</span>${dMeter(q,mk)}${dSt(dStat(t,k))}</div>`};
+  const need=t.wl>0&&(dl>0||al>0)?[t.dep>0&&dl>0?'৳'+f(Math.ceil(dl/t.wl)):'',t.acc>0&&al>0?Math.ceil(al/t.wl)+' account'+(Math.ceil(al/t.wl)===1?'':'s'):''].filter(Boolean):[];
+  const tiles=ks.map(tile).join('')+`<div class="kt"><span class="kl">Time</span><b class="kv">${gone} <span class="kvs">of ${N} days</span></b><span class="ks">${t.wl} working day${t.wl===1?'':'s'} left</span>${dMeter(gone/N,0,'tm')}<span class="ks">${dly(t.from)} to ${dly(t.to)}</span></div>
+    <div class="kt"><span class="kl">Needed each working day</span>${need.length?`<b class="kv">${need[0]}</b><span class="ks">${need[1]?'and <b>'+need[1]+'</b>':'to finish on time'}</span>`:`<b class="kv">${dl<=0&&al<=0?'Done':'–'}</b><span class="ks">${dl<=0&&al<=0?'Every target is reached':'No working days left'}</span>`}</div>`;
+  ks.forEach(k=>CH['ch-'+k]={t:t,k:k});
+  const rng=N>62?`<div class="seg" role="group" aria-label="Chart time"><button type="button" data-dr="all" aria-pressed="${dRg(t)!=='30'}">Whole time</button><button type="button" data-dr="30" aria-pressed="${dRg(t)==='30'}">30-day close-up</button></div>`:'';
+  const card=k=>`<section class="dcard"><div class="ln dl"><h3>${k==='dep'?'New deposit, day by day':'New accounts, day by day'}</h3><span class="lgd"><span><i class="lk"></i>Achieved</span><span><i class="lk dsh"></i>Should be</span></span></div>
+    <div class="chart" id="ch-${k}" tabindex="0" role="group" aria-label="${k==='dep'?'New deposit':'New accounts'} by day against the target line. Use the left and right arrow keys to move between days."></div></section>`;
+  const who=(t.who||[]),bars=(k)=>{const rows=who.slice().sort((a,b)=>b[k]-a[k]||a.n.localeCompare(b.n)),mx=Math.max(1,...rows.map(r=>r[k]));
+    return `<div class="hbars">${rows.map(r=>`<div class="hb" tabindex="0" data-n="${E(r.n)}" data-j="${E(r.j)}" data-dep="${r.dep}" data-acc="${r.acc}"><span class="hn">${E(r.n)} <small>${E(r.j)}</small></span><span class="hr" style="--q:${(r[k]/mx).toFixed(4)}"><i${r[k]?'':' hidden'}></i><b class="num">${k==='dep'?'৳'+f(r[k]):f(r[k])}</b></span></div>`).join('')}</div>`};
+  const ser=(t.ser||[]).slice().reverse(),tbl=ser.length?`<details class="dcard dtab"><summary>Show day by day as a table</summary><div class="scroll"><table class="stack"><thead><tr><th>Day</th>${ks.map(k=>`<th>${k==='dep'?'New deposit':'New accounts'}</th><th>Should be</th>`).join('')}</tr></thead><tbody>${ser.map(r=>{const i=ddiff(t.from,r[0]);return `<tr><td>${nice(r[0])}</td>${ks.map(k=>`<td class="num">${k==='dep'?'৳'+f(r[1]):f(r[2])}</td><td class="num">${k==='dep'?'৳'+f(dSb(t,k,i)):f(Math.round(dSb(t,k,i)))}</td>`).join('')}</tr>`}).join('')}</tbody></table></div></details>`:'';
+  return `<div class="dash" data-o="${E(o)}">${pick}
+  <section class="dcard dhead"><div class="ln dl"><h2>Target and achievement <span class="bn">টার্গেট ও অর্জন</span></h2><span class="sm">${dly(t.from)} to ${dly(t.to)}</span></div>
+  <p class="sm" style="margin:2px 0 0">${E(on(o))} · ${t.upto?'Counted up to the report of '+nice(t.upto)+'.':'No daily report in this time yet.'}${mk?' The black line on each bar shows where the outlet should be by then.':''}</p>
+  <div class="kts">${tiles}</div></section>
+  ${rng}<div class="cols">${ks.map(card).join('')}</div>
+  ${who.length?`<div class="cols">${ks.map(k=>`<section class="dcard"><h3>${k==='dep'?'New deposit by staff':'New accounts by staff'}</h3><p class="sm" style="margin:2px 0 0">${k==='dep'?'Deposits brought by each person':'Accounts opened by each person'} in this target time, from the daily reports.</p>${bars(k)}</section>`).join('')}</div>
+  <p class="sm" style="margin:-4px 0 0">The outlet total at the top comes from the closing balance, so it can be different from the sum of the staff lines.</p>`:''}
+  ${tbl}</div>`}
+/* a line chart drawn at the real width of its box: the outlet's line, the dashed target line, a crosshair and a tooltip */
+function chart(el){const c=CH[el.id];if(!c)return;const {t,k}=c,money=k==='dep',W=Math.max(240,el.clientWidth),H=W<480?220:260,N=dN(t),tg=t[k];
+  const pts=[[-1,0],...(t.ser||(t.upto?[[t.upto,t.depDone,t.accDone]]:[])).map(r=>[ddiff(t.from,r[0]),money?r[1]:r[2]])],ti=Math.min(N-1,ddiff(t.from,S.today));
+  let x0=-1,x1=N-1;if(dRg(t)==='30'&&N>62){x1=Math.min(N-1,Math.max(ti,29));x0=Math.max(-1,x1-30)}
+  const vis=pts.filter(p=>p[0]>=x0&&p[0]<=x1);let lo=x0<0?0:Math.min(dSb(t,k,x0),...vis.map(p=>p[1])),hi=Math.max(dSb(t,k,x1),...vis.map(p=>p[1]),money?1000:1);
+  const raw=(hi-lo)/4,p10=Math.pow(10,Math.floor(Math.log10(raw||1))),st=Math.max(1,[1,2,2.5,5,10].map(x=>x*p10).filter(x=>money||Number.isInteger(x)).find(x=>x>=raw)||10*p10);
+  lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(hi<=lo)hi=lo+st;const yt=[];for(let v=lo;v<=hi+st/1e6;v+=st)yt.push(v);
+  const fy=v=>money?'৳'+cpt(v):cpt(v),L=Math.max(...yt.map(v=>fy(v).length))*7+14,R=12,T=26,B=28,pw=W-L-R,ph=H-T-B;
+  const X=i=>L+(i-x0)/(x1-x0)*pw,Y=v=>T+ph-(v-lo)/(hi-lo)*ph;
+  const nx=Math.max(3,Math.min(6,Math.floor(pw/96))),xt=[...new Set(Array.from({length:nx},(_,j)=>Math.round(Math.max(0,x0)+j*(x1-Math.max(0,x0))/(nx-1))))];
+  const sd=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+  const ln=pts.filter(p=>p[0]<=x1).map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' '),last=pts[pts.length-1];
+  const cid='cl-'+el.id,lv=v=>money?'৳'+f(v):f(v);
+  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><clipPath id="${cid}"><rect x="${L}" y="${T-8}" width="${pw+8}" height="${ph+16}"/></clipPath></defs>`;
+  s+=yt.map(v=>`<line class="${v===lo?'ax':'gl'}" x1="${L}" x2="${W-R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${L-8}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${fy(v)}</text>`).join('');
+  s+=xt.map((i,j)=>`<text x="${X(i).toFixed(1)}" y="${H-8}" text-anchor="${j===0?'start':j===xt.length-1?'end':'middle'}">${sd(addD(t.from,i))}</text>`).join('');
+  s+=`<g clip-path="url(#${cid})">`;
+  if(pts.length>1&&last[0]>=x0)s+=`<polygon class="area" points="${ln} ${X(last[0]).toFixed(1)},${Y(lo).toFixed(1)} ${X(-1).toFixed(1)},${Y(lo).toFixed(1)}"/>`;
+  s+=`<line class="ref" x1="${X(x0).toFixed(1)}" y1="${Y(dSb(t,k,x0)).toFixed(1)}" x2="${X(x1).toFixed(1)}" y2="${Y(dSb(t,k,x1)).toFixed(1)}"/>`;
+  if(pts.length>1)s+=`<polyline class="act" points="${ln}"/>`;s+='</g>';
+  /* labels: the target line ends in its name and number; the outlet's line ends in its number */
+  const cv=document.createElement('canvas').getContext('2d');cv.font='600 12px Inter,system-ui,sans-serif';const tw=x=>cv.measureText(x).width;
+  const rl=(x1===N-1?'Target ':'Should be ')+lv(dSb(t,k,x1)),rlw=tw(rl),ry=Y(dSb(t,k,x1));
+  if(pts.length>1&&last[0]>=x0){const lx=X(last[0]),ly=Y(last[1]),al=lv(last[1]),aw=tw(al),above=last[1]>=dSb(t,k,last[0]);
+    let ax,ay,an='start';if(lx+10+aw<W-R-(ry<ly+24&&ry>ly-24?rlw+12:0)){ax=lx+9;ay=ly+4}else{an='end';ax=lx-8;ay=above?ly-10:ly+20}
+    const rTop=!(above&&lx>W-R-rlw-aw-30);s+=`<text class="lv rl" x="${W-R}" y="${(rTop?ry-10:ry+20).toFixed(1)}" text-anchor="end">${E(rl)}</text>`;
+    s+=`<text class="lv" x="${ax.toFixed(1)}" y="${ay.toFixed(1)}" text-anchor="${an}">${E(al)}</text><circle class="cdot" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="5"/>`}
+  else s+=`<text class="lv rl" x="${W-R}" y="${(ry-10).toFixed(1)}" text-anchor="end">${E(rl)}</text>`;
+  s+=`<line class="xh" x1="0" x2="0" y1="${T}" y2="${T+ph}" visibility="hidden"/><circle class="cdot xd" r="5" visibility="hidden"/><rect class="hit" x="${L}" y="${T}" width="${pw}" height="${ph}" fill="transparent"/></svg><div class="tip" hidden></div>`;
+  el.innerHTML=s;const xh=el.querySelector('.xh'),xd=el.querySelector('.xd'),tip=el.querySelector('.tip'),byI={};pts.forEach(p=>byI[p[0]]=p[1]);
+  const lo0=Math.max(0,x0),hi0=Math.max(lo0,Math.min(x1,ti));let cur=null;
+  const show=i=>{i=Math.max(lo0,Math.min(hi0,i));cur=i;const x=X(i);xh.setAttribute('x1',x);xh.setAttribute('x2',x);xh.setAttribute('visibility','visible');
+    const v=byI[i];if(v!==undefined){xd.setAttribute('cx',x);xd.setAttribute('cy',Y(v));xd.setAttribute('visibility','visible')}else xd.setAttribute('visibility','hidden');
+    tip.replaceChildren();const hd=document.createElement('div');hd.className='th';hd.textContent=nice(addD(t.from,i));tip.append(hd);
+    [[v===undefined?'No report':lv(v),money?'New deposit':'New accounts',''],[lv(money?Math.round(dSb(t,k,i)):Math.round(dSb(t,k,i))),'Should be','dsh']].forEach(([a,b,cl])=>{const r=document.createElement('div');r.className='tr';const kk=document.createElement('i');kk.className='lk '+cl;const bb=document.createElement('b');bb.textContent=a;const ss=document.createElement('span');ss.textContent=b;r.append(kk,bb,ss);tip.append(r)});
+    tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(W-w,x+12>W-w?x-w-12:x+12))+'px';tip.style.top=Math.max(0,T-4)+'px'};
+  const hide=()=>{cur=null;tip.hidden=true;xh.setAttribute('visibility','hidden');xd.setAttribute('visibility','hidden')};
+  el.onpointermove=e=>{const r=el.getBoundingClientRect(),px=e.clientX-r.left;if(px<L-8||px>W-R+8){hide();return}show(Math.round(x0+(px-L)/pw*(x1-x0)))};
+  el.onpointerleave=()=>{if(document.activeElement!==el)hide()};el.onblur=hide;el.onfocus=()=>show(last[0]>=0?last[0]:lo0);
+  el.onkeydown=e=>{const m={ArrowLeft:-1,ArrowRight:1}[e.key];if(m){show((cur??last[0])+m*(e.shiftKey?7:1));e.preventDefault()}else if(e.key==='Home'){show(lo0);e.preventDefault()}else if(e.key==='End'){show(hi0);e.preventDefault()}else if(e.key==='Escape')hide()}}
+function dashPaint(){for(const el of document.querySelectorAll('.chart[id]'))chart(el);
+  for(const g of document.querySelectorAll('.hbars')){if(g.dataset.on)continue;g.dataset.on=1;const tip=document.createElement('div');tip.className='tip';tip.hidden=true;g.append(tip);
+    const sh=row=>{if(!row){tip.hidden=true;return}tip.replaceChildren();const h=document.createElement('div');h.className='th';h.textContent=row.dataset.n+(row.dataset.j?' · '+row.dataset.j:'');tip.append(h);
+      [['৳'+f(+row.dataset.dep),'New deposit'],[f(+row.dataset.acc),'New accounts']].forEach(([a,b])=>{const r=document.createElement('div');r.className='tr';const bb=document.createElement('b');bb.textContent=a;const ss=document.createElement('span');ss.textContent=b;r.append(bb,ss);tip.append(r)});
+      tip.hidden=false;tip.style.top=(row.offsetTop+row.offsetHeight+4)+'px';tip.style.left=Math.max(0,Math.min(g.clientWidth-tip.offsetWidth,row.querySelector('.hr').offsetLeft))+'px'};
+    g.onpointerover=e=>sh(e.target.closest('.hb'));g.onpointerleave=()=>sh(null);g.onfocusin=e=>sh(e.target.closest('.hb'));g.onfocusout=()=>sh(null)}}
+let dRz=0;addEventListener('resize',()=>{clearTimeout(dRz);dRz=setTimeout(()=>{if(typeof tab!=='undefined'&&tab==='dash'&&S)dashPaint()},150)});
+
 /* notifications (Firebase Cloud Messaging): only on the app's own web address, not inside Google */
 const FB={apiKey:'AIzaSyCsccDQlph3YWGF8XnuCgHK0nexP2-JWs8',authDomain:'eunus-traders.firebaseapp.com',projectId:'eunus-traders',storageBucket:'eunus-traders.firebasestorage.app',messagingSenderId:'65617404713',appId:'1:65617404713:web:22262ab66dcaefb510cd38'},VAPID='BPWEsKBYeeIaU0VrahIhgENX3IDBq2sO4w5PG6-wt83-L19uNYtzs-HotZ4vvOIzesZ6xk58ZmDb9WEYneIuddY',FBV='12.6.0';
 const canPush=()=>!GAS&&typeof isSecureContext!=='undefined'&&isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
