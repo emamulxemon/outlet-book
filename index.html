@@ -122,6 +122,7 @@ td select{width:auto;height:44px}.st td:first-child,.st .l{white-space:nowrap}
 </style>
 <style>
 #scan{position:fixed;inset:0;z-index:30;background:#000;color:#fff;display:grid;grid-template-rows:1fr auto}#scv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.scf{position:relative;align-self:center;justify-self:center;width:min(70vw,320px);aspect-ratio:1;border:3px solid #fff;border-radius:22px;box-shadow:0 0 0 100vmax #00000073}.scb{position:relative;background:#14202bf2;padding:16px 18px calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px;text-align:center}.scb .bn{color:#cfd8e0}.scb button{justify-self:center;min-width:160px}
+#bye{position:fixed;inset:0;z-index:25;background:#14202b8c;display:grid;place-items:center;padding:20px}#bye .byec{background:#fff;border-radius:18px;padding:24px 22px 20px;width:min(100%,380px);display:grid;gap:12px;text-align:center;box-shadow:0 16px 40px #14202b40}#bye .byei{width:56px;height:56px;border-radius:50%;background:var(--ot);color:var(--o);display:grid;place-items:center;justify-self:center}#bye .byei svg{width:30px;height:30px}#bye h2{font-size:20px}#bye p{font-size:16px;line-height:1.5}#bye p.bn{font-size:16px;color:var(--ink)}#bye .sig{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mut)}#bye .sig b{display:block;color:var(--ink);font-size:15px}#bye button{justify-self:center;min-width:160px;margin-top:4px}
 .scan1 .cibig{display:flex;align-items:center;justify-content:center;gap:10px}.scan1 .cibig svg{width:24px;height:24px}tr.mine td{background:var(--bt)}td .sm{margin-left:5px}.pinsd summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.lvx{font-size:13.5px;color:var(--mut)}
 .board{background:#fff7e8;border:1px solid #f3dfb5;border-radius:16px;padding:14px 16px;margin-bottom:16px;display:grid;gap:10px}.board>h2{color:#5c3900}
 .ntc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;margin-bottom:8px}.board .ntc{margin:0}
@@ -146,6 +147,7 @@ button.ld{position:relative;color:transparent!important;pointer-events:none}butt
   </div>
 </div>
 <div id="scan" hidden role="dialog" aria-label="Scan the check-in code"><video id="scv" playsinline muted></video><div class="scf" aria-hidden="true"></div><div class="scb"><p id="scm"></p><button type="button" id="scx">Close</button></div></div>
+<div id="bye" hidden role="dialog" aria-modal="true" aria-labelledby="byeh"><div class="byec"><div class="byei" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2 id="byeh">Report sent</h2><p>You can close the branch now.<br>Allah Hafiz. Thank you for being with us.</p><p class="bn">রিপোর্ট পাঠানো হয়েছে। এখন শাখা বন্ধ করতে পারেন।<br>আল্লাহ হাফেজ। আমাদের সাথে থাকার জন্য ধন্যবাদ।</p><p class="sig"><b>Md. Emamul Hasan Emon</b>M/S Eunus Traders</p><button type="button" class="main" id="byeok">OK</button></div></div>
 <div id="toast" role="status" hidden></div>
 <div id="busy" hidden aria-hidden="true"></div>
 <main id="ci" class="wrap" hidden></main>
@@ -253,7 +255,9 @@ async function send(force){const o=chk();for(const [k,t] of [['dep','Enter the t
   const p={date:R.date,dep:V(R.dep),acc:V(R.acc),clo:V(R.clo),cash:V(R.cash),diff:V(R.diff),note:force?R.note:'',force,nb:R.nb.map(r=>({...r,amt:V(r.amt),n:r.w==='New account'?V(r.n):1})),ex:R.ex.map(r=>({...r,amt:V(r.amt),rc:r.rc==='Yes'})),lv:R.lv.map(r=>({...r,d:V(r.d)}))};
   const b=$('send');b.textContent='Sending…';const r=await call('report',p);if(!r){b.textContent='Send report';return}
   if(r.warn){warn=r.warn;draw();$('note').focus();return}
-  const day=R.date;try{localStorage.removeItem(dkey())}catch(e){}S=r;if(day===S.today)fill(S.day);else{const d=await call('day',{date:day});fill(d||S.day)}draw();scrollTo(0,0);toast('Report sent. Thank you. / রিপোর্ট পাঠানো হয়েছে।')}
+  const day=R.date;try{localStorage.removeItem(dkey())}catch(e){}S=r;if(day===S.today)fill(S.day);else{const d=await call('day',{date:day});fill(d||S.day)}draw();scrollTo(0,0);if(day===S.today)bye();else toast('Report sent. Thank you. / রিপোর্ট পাঠানো হয়েছে।')}
+function bye(){$('bye').hidden=false;$('byeok').focus()}
+$('byeok').onclick=()=>{$('bye').hidden=true};$('bye').addEventListener('click',e=>{if(e.target.id==='bye')$('bye').hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bye').hidden)$('bye').hidden=true});
 call2=(fn,p)=>fn==='report'?send(p.force):act(fn,p);
 async function act(fn,p,t){const r=await call(fn,p);if(r){S=r;draw();toast(t||'Saved')}return r}
 $('view').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||tab!=='rep')return;if(t.dataset.g){const r=R[t.dataset.g][t.dataset.i],old=r[k];r[k]=t.value;if(k==='w'){keep();draw();$(t.id).focus();return}
