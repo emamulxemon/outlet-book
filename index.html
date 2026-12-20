@@ -236,12 +236,35 @@ button.ld{position:relative;color:transparent!important;pointer-events:none}butt
 .aadd{margin-top:12px}.aadd summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.aadd .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}.aadd label{display:grid;gap:4px}.aadd .f{display:grid;gap:10px;max-width:520px}
 .fpb{background:none;border:0;padding:6px 0;color:var(--b);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:36px}
 .fp{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:#fff;display:grid;gap:8px;text-align:left}.fp label{display:grid;gap:4px}
+/* two looks; each phone or computer keeps its own choice (Look button next to Lock, or the Profile page).
+   mint: green check-in card, white cards on light grey.  night: dark teal header and menu, gold highlights. */
+.hero{background:var(--b);color:#fff;border:0;border-radius:22px;padding:20px;gap:14px}.hero .bn{color:#ffffffd9}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hl{font-size:14px;opacity:.92}.ht{font-size:42px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:4px}
+.hb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:#fff;color:var(--good);font-weight:700;font-size:13px;line-height:1.4;padding:4px 11px;border-radius:999px}.hb.late{color:#8a4b00}.hb svg{width:14px;height:14px}
+.hq{flex:none;width:60px;height:60px;border-radius:18px;background:#ffffff26;color:#fff;display:grid;place-items:center}.hq svg{width:32px;height:32px}
+.hero .hbtn{background:#fff;color:var(--b);border:0;font-weight:700}.hero .hbtn:hover{background:#f2f7f5}.hs{font-size:13.5px;opacity:.92}
+.tot .fig{font-weight:800}
+.looks{display:flex;gap:10px;flex-wrap:wrap}.looks button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 8px}.looks i{width:34px;height:34px;border-radius:10px;flex:none}.looks button[aria-pressed=true]{border:2px solid var(--b);background:var(--bt)}
+:root[data-look=night]{--b:#10303a;--bh:#0a1f26;--bt:#fff3d6;--bd:#10303a;--gold:#f2b63d}
+:root[data-look=night] .brand .logo rect:first-child{fill:#f2b63d}:root[data-look=night] .brand .logo rect+rect{fill:#10303a}
+:root[data-look=night] #app{background:linear-gradient(90deg,#10303a 0 248px,transparent 248px)}
+:root[data-look=night] #side{background:#10303a;border-color:#10303a;color:#fff}:root[data-look=night] .brand small{color:#b9cbd1}
+:root[data-look=night] #nav button{color:#c9d6da}:root[data-look=night] #nav button:hover{background:#ffffff14}:root[data-look=night] #nav button[aria-current=page]{background:#f2b63d24;color:#f2b63d}
+:root[data-look=night] #nav .cnt{background:#f2b63d;color:#10303a}
+:root[data-look=night] .sfoot button{background:transparent;border-color:#ffffff38;color:#fff}:root[data-look=night] .sfoot button:hover{background:#ffffff14}:root[data-look=night] #bell.on{background:#f2b63d24;border-color:#f2b63d66;color:#f2b63d}
+:root[data-look=night] #phead{background:#10303a;color:#fff;padding-bottom:26px;border-radius:0 0 26px 26px}:root[data-look=night] #phead .sm{color:#b9cbd1}
+:root[data-look=night] .hero{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 28px #10303a1f}:root[data-look=night] .hero .bn,:root[data-look=night] .hl,:root[data-look=night] .hs{color:var(--mut);opacity:1}
+:root[data-look=night] .hb{background:#e5f5ea}:root[data-look=night] .hb.late{background:#fff1cf}:root[data-look=night] .hq{background:#10303a}:root[data-look=night] .hq svg{color:#f2b63d}
+:root[data-look=night] .hero .hbtn{background:#10303a;color:#fff}:root[data-look=night] .hero .hbtn svg{color:#f2b63d}:root[data-look=night] .hero .hbtn:hover{background:#0a1f26}
+:root[data-look=night] .cih{background:#10303a;border-color:#10303a;color:#fff}:root[data-look=night] .khead{background:#10303a;color:#fff;border-color:#10303a}:root[data-look=night] .khead small{color:#b9cbd1}
+@media(max-width:760px){:root[data-look=night] #app{background:none}:root[data-look=night] #phead{padding:16px 16px 22px}:root[data-look=night] #side{border-bottom-color:#10303a}
+  :root[data-look=night] #nav{background:#10303a;border-top-color:#10303a}:root[data-look=night] #nav button[aria-current=page]{background:#ffffff14}}
 </style>
 <div id="app" hidden>
   <aside id="side">
     <div class="brand"><svg class="logo" width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0b6e5f"/><rect x="9" y="18" width="5" height="9" rx="1.5" fill="#fff"/><rect x="15.5" y="13" width="5" height="14" rx="1.5" fill="#fff"/><rect x="22" y="8" width="5" height="19" rx="1.5" fill="#fff"/></svg><div><b id="who"></b><small id="who2"></small></div></div>
     <nav id="nav" aria-label="Pages"></nav>
-    <div class="sfoot"><button type="button" id="bell" hidden></button><button type="button" id="out" aria-label="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Lock</span></button></div>
+    <div class="sfoot"><button type="button" id="bell" hidden></button><button type="button" id="look" aria-label="Change the look of the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg><span>Look</span></button><button type="button" id="out" aria-label="Lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Lock</span></button></div>
   </aside>
   <div id="mainc">
     <div id="phead"><h1 id="ttl"></h1><p class="sm" id="sub"></p></div>
@@ -300,6 +323,10 @@ $('pinf').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('go')
   catch(x){$('pine').textContent='No connection. Check the internet and try again.'}finally{busy=false;wait(false);$('go').classList.remove('ld');$('go').textContent='Open'}};
 function show(){$('login').hidden=true;$('app').hidden=false;idle=Date.now()}
 $('out').onclick=()=>lock();
+const LOOKS={mint:'Fresh mint',night:'Night header'},lookNow=()=>document.documentElement.dataset.look==='night'?'night':'mint';
+function setLook(k){k=k==='night'?'night':'mint';document.documentElement.dataset.look=k;try{localStorage.setItem('ob-look',k)}catch(e){}}
+try{setLook(localStorage.getItem('ob-look')||'mint')}catch(e){setLook('mint')}
+$('look').onclick=()=>{setLook(lookNow()==='night'?'mint':'night');if(tab==='pf')draw();toast('Look: '+LOOKS[lookNow()]+'. Tap the same button to change it back.')};
 $('bell').onclick=()=>{if(!busy)pushOn()};
 for(const n of ['input','click','keydown'])document.addEventListener(n,()=>idle=Date.now());
 setInterval(()=>{if(me&&!$('app').hidden&&Date.now()-idle>(me.master?3e5:6e5))lock(me.master?'Locked after 5 minutes. Enter your PIN.':'Locked after 10 minutes. Enter your PIN.')},15000);
@@ -375,6 +402,7 @@ $('view').addEventListener('change',async e=>{const t=e.target;if(t.id==='day'){
   if(t.dataset.cond)act('check',{row:+t.dataset.cond,item:t.dataset.item,cond:t.value},'Checked today');if(t.dataset.ass&&t.value)act('check',{row:+t.dataset.ass,item:t.dataset.item,o:t.value},'Outlet saved')});
 $('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.mlock){lock();return}if(D.mqv){for(const x of b.parentElement.children)x.setAttribute('aria-checked',x===b);return}if(D.mksave){mkSave(D.mksave);return}if(D.sco!==undefined){SCO=D.sco;SCN='';draw();return}if(D.scn){SCN=SCN===D.scn?'':D.scn;draw();const r=[...document.querySelectorAll('[data-scn]')].find(x=>x.dataset.scn===D.scn);if(r)r.focus();return}
   if(D.bkadd){const n=$('bkn').value.trim();if(n.length<2){$('bke').textContent='Write the name.';$('bkn').focus();return}BKS=true;act('bankadd',{n:n,o:$('bko').value,ph:$('bkp').value.trim()},'Bank manager added. Give them the PIN.');return}if(D.bks){BKS=!BKS;draw();return}if(D.gsf){b.disabled=true;b.textContent='Reading the Google sheet…';act('sheetfill',{}).then(r=>{if(r&&r.msg)toast(r.msg)});return}if(D.phed){PHE=D.phed;PHD='';draw();const s=$('phn');if(s)s.focus();return}if(D.phdel){PHD=D.phdel;PHE='';draw();return}if(D.phno){PHE=PHD='';draw();return}if(D.phok){const n=$('phn').value;PHE='';act('phonefix',{dev:D.phok,n:n}).then(r=>{if(r&&r.msg)toast(r.msg)});return}if(D.phdely){PHD='';act('phonedel',{dev:D.phdely},'Phone forgotten. Next time it asks for the name.');return}if(D.bkrm){BKR=D.bkrm;BKP='';draw();return}if(D.bkpin){BKP=D.bkpin;BKR='';draw();return}if(D.bkno){BKR=BKP='';draw();return}if(D.bkrmy){BKR='';act('bankoff',{n:D.bkrmy},'Removed. Their PIN no longer works.');return}if(D.bkpiny){BKP='';BKS=true;act('bankpin',{n:D.bkpiny},'New PIN made for '+D.bkpiny);return}if(D.do){DO=D.do;draw();return}if(D.dr){DR=D.dr;draw();return}if(D.kiosk){openKiosk();return}if(D.scan){scanOpen();return}if(D.place){savePlace(b);return}if(D.lvd){act('lvdecide',{id:D.lvd,ok:!!D.ok},D.ok?'Approved':'Not approved');return}if(D.lvc){act('lvcancel',{id:D.lvc},'Request cancelled');return}
+  if(D.look){setLook(D.look);draw();toast('Look: '+LOOKS[lookNow()]);return}
   if(D.cal){const[k,d]=D.cal.split('|'),st=k==='me'?SCAL:ACAL;if(st){st.sel=st.sel===d?'':d;draw();const x=document.querySelector(`[data-cal="${D.cal}"]`);if(x)x.focus()}return}
   if(D.calm){const[k,v]=D.calm.split('|'),st=k==='me'?SCAL:ACAL;if(st){st.m=mAdd(st.m,+v);st.sel='';draw();const x=document.querySelector(`[data-calm="${D.calm}"]`);if(x&&!x.disabled)x.focus()}return}
   if(D.acal){openCal(D.acal);return}if(D.acalx){ACAL=null;draw();return}
@@ -484,7 +512,7 @@ function lfInfo(){const e=$('lfw');if(!e||!LF)return;const n=wd(LF.a,LF.b),dv=V(
   const A=S.L.lim.all,r=+(A-used('cas')-used('sick')-Math.floor((used('late')||0)/3)-dv).toFixed(1),x=+Math.min(dv,-r).toFixed(1);e.innerHTML=h+(r>=0?`After this you have <b>${r}</b> of ${A} leave days left this year.`:`<span class="badt">${x} day${x===1?'':'s'} over ${A}: extra leave.</span> Write the reason clearly. Emon decides.`)}
 const lfl=(u,l)=>{const r=+(l-u).toFixed(1);return r<0?`<span class="badt">Over by ${-r}</span>`:`${r} of ${l}`};
 function vMe(){const m=S.me,L=S.L.lim,y=S.today.slice(0,4),td=(S.att||[]).find(x=>x.d===S.today);
-  return `${S.pf?'':`<p class="pfn"><span>Please fill your profile: full name, mobile, address and emergency contact. <span class="bn">আপনার প্রোফাইল পূরণ করুন।</span></span><button type="button" data-gopf="1">Open my profile</button></p>`}<section class="tgt scan1"><div class="ln"><h2>Check-in today <span class="bn">আজকের হাজিরা</span></h2><b class="${td&&td.in?'goodt':''}">${td?(td.out?'Out at '+hmTxt(td.out):'In at '+hmTxt(td.in)):'Not yet'}</b></div><button type="button" class="main cibig" data-scan="1">${ic(IC.ci)}<span>Scan the QR code / স্ক্যান করুন</span></button><p class="sm">Scan the code on your outlet's check-in screen, in the morning and when you leave.</p></section>
+  return `${S.pf?'':`<p class="pfn"><span>Please fill your profile: full name, mobile, address and emergency contact. <span class="bn">আপনার প্রোফাইল পূরণ করুন।</span></span><button type="button" data-gopf="1">Open my profile</button></p>`}<section class="tgt scan1 hero"><div class="hrow"><div><p class="hl">Check-in today <span class="bn">আজকের হাজিরা</span></p><p class="ht">${td?hmTxt(td.out||td.in):'Not yet'}</p>${td?`<span class="hb${td.late&&!td.out?' late':''}">${td.out?'Checked out':td.late?td.late+' min late':`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>On time`}</span>`:''}</div><span class="hq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span></div><button type="button" class="cibig hbtn" data-scan="1">${ic(IC.ci)}<span>Scan the QR code / স্ক্যান করুন</span></button><p class="hs">${td&&!td.out?`Scan again after ${hmTxt(S.L.outFrom)} to check out.`:td&&td.out?'See you tomorrow.':`Scan the code on your outlet's check-in screen. Be in by ${hmTxt(S.L.inBy)}.`}</p></section>
   ${(S.nt||[]).length?`<section class="board" aria-label="Notices"><h2>Notice <span class="bn">নোটিশ</span></h2>${S.nt.map(n=>ntCard(n)).join('')}</section>`:''}
   <div class="tot"><div>Deposit you brought in ${y}<b class="fig num">৳${f(m.dy)}</b><span>৳${f(m.dm)} this month</span></div><div>Accounts you opened<b class="fig num">${f(m.ay)}</b><span>${m.am} this month</span></div><div>Leave left<b class="fig">${lvL(m)}</b></div><div>Extra leave<b class="fig">${lvX(m)}</b></div></div>
   ${S.tg?tgBox(S.tg,on(me.o)+' target',1):''}
@@ -498,14 +526,15 @@ function vPf(){const p=S.pf||{},n=me.name,w=p.fn&&p.fn!==n;
   ${w?`<p class="pfn"><span>Your name in the app is <b>${E(n)}</b>. When Emon approves <b>${E(p.fn)}</b>, sign in again with the new name and the same PIN.</span></p>`:''}
   <form id="pff" class="pf"><label>Full name (as on NID) <small>পূর্ণ নাম (এনআইডি অনুযায়ী)</small><input name="fn" required maxlength="60" autocomplete="name" value="${E(p.fn||n)}"></label>
   <label>Mobile <small>মোবাইল</small><input name="mo" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel" placeholder="01712345678" value="${E(p.mo||'')}"></label>
-  <label>Email <small>ইমেইল · না থাকলে খালি রাখুন</small><input name="em" type="email" maxlength="100" autocomplete="email" value="${E(p.em||'')}"></label>
+  <label>Email <small>needed to get a new PIN if you forget it · ইমেইল</small><input name="em" type="email" maxlength="100" autocomplete="email" value="${E(p.em||'')}"></label>
   <label>Present address <small>বর্তমান ঠিকানা</small><textarea name="a1" rows="2" maxlength="150">${E(p.a1||'')}</textarea></label>
   <label>Permanent address <small>স্থায়ী ঠিকানা</small><textarea name="a2" rows="2" maxlength="150">${E(p.a2||'')}</textarea></label>
   <fieldset><legend>Emergency contact <small>জরুরি যোগাযোগ</small></legend><label>Name <small>নাম</small><input name="en" maxlength="60" value="${E(p.en||'')}"></label>
   <label>Relation <small>সম্পর্ক</small><select name="rel"><option value="">Choose</option>${opt(REL,p.rel)}</select></label>
   <label>Mobile <small>মোবাইল</small><input name="emo" type="tel" inputmode="tel" maxlength="16" placeholder="01712345678" value="${E(p.emo||'')}"></label></fieldset>
   <label>Blood group <small>রক্তের গ্রুপ</small><select name="bg"><option value="">Don't know</option>${opt(BG,p.bg)}</select></label>
-  <button class="main" type="submit">Save profile / সংরক্ষণ করুন</button>${p.on?`<p class="sm">Last saved ${nice(p.on)}</p>`:''}</form></section>`}
+  <button class="main" type="submit">Save profile / সংরক্ষণ করুন</button>${p.on?`<p class="sm">Last saved ${nice(p.on)}</p>`:''}</form></section>
+  <section class="sec"><h2>Look of the app <span class="bn">অ্যাপের রং</span></h2><p class="sm" style="margin:2px 0 10px">Only on this phone or computer. Change it any time.</p><div class="looks">${[['mint','Fresh mint','#0b6e5f'],['night','Night header','#10303a']].map(([k,t,c])=>`<button type="button" data-look="${k}" aria-pressed="${lookNow()===k}"><i style="background:${c}${k==='night'?';box-shadow:inset 0 -10px 0 #f2b63d':''}"></i>${t}</button>`).join('')}</div></section>`}
 let UN=null;
 function vPfs(){const P=S.pf||[],by={},crew=S.pins||[];P.forEach(x=>by[x.n]=x);const w=P.filter(x=>x.fn&&x.fn!==x.n);
   return `<section class="sec"><h2>Staff profiles <span class="bn">প্রোফাইল</span></h2><p class="sm" style="margin:2px 0 12px">Each person fills their own profile on their staff page. ${crew.filter(c=>by[c.n]).length} of ${crew.length} filled. Only you see everyone's profile.</p>
