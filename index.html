@@ -245,20 +245,6 @@ button.ld{position:relative;color:transparent!important;pointer-events:none}butt
 .hero .hbtn{background:#fff;color:var(--b);border:0;font-weight:700}.hero .hbtn:hover{background:#f2f7f5}.hs{font-size:13.5px;opacity:.92}
 .tot .fig{font-weight:800}
 .looks{display:flex;gap:10px;flex-wrap:wrap}.looks button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 8px}.looks i{width:34px;height:34px;border-radius:10px;flex:none}.looks button[aria-pressed=true]{border:2px solid var(--b);background:var(--bt)}
-:root[data-look=night]{--b:#10303a;--bh:#0a1f26;--bt:#fff3d6;--bd:#10303a;--gold:#f2b63d}
-
-:root[data-look=night] #app{background:linear-gradient(90deg,#10303a 0 248px,transparent 248px)}
-:root[data-look=night] #side{background:#10303a;border-color:#10303a;color:#fff}:root[data-look=night] .brand small{color:#b9cbd1}
-:root[data-look=night] #nav button{color:#c9d6da}:root[data-look=night] #nav button:hover{background:#ffffff14}:root[data-look=night] #nav button[aria-current=page]{background:#f2b63d24;color:#f2b63d}
-:root[data-look=night] #nav .cnt{background:#f2b63d;color:#10303a}
-:root[data-look=night] .sfoot button{background:transparent;border-color:#ffffff38;color:#fff}:root[data-look=night] .sfoot button:hover{background:#ffffff14}:root[data-look=night] #bell.on{background:#f2b63d24;border-color:#f2b63d66;color:#f2b63d}
-:root[data-look=night] #phead{background:#10303a;color:#fff;padding-bottom:26px;border-radius:0 0 26px 26px}:root[data-look=night] #phead .sm{color:#b9cbd1}
-:root[data-look=night] .hero{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 28px #10303a1f}:root[data-look=night] .hero .bn,:root[data-look=night] .hl,:root[data-look=night] .hs{color:var(--mut);opacity:1}
-:root[data-look=night] .hb{background:#e5f5ea}:root[data-look=night] .hb.late{background:#fff1cf}:root[data-look=night] .hq{background:#10303a}:root[data-look=night] .hq svg{color:#f2b63d}
-:root[data-look=night] .hero .hbtn{background:#10303a;color:#fff}:root[data-look=night] .hero .hbtn svg{color:#f2b63d}:root[data-look=night] .hero .hbtn:hover{background:#0a1f26}
-:root[data-look=night] .cih{background:#10303a;border-color:#10303a;color:#fff}:root[data-look=night] .khead{background:#10303a;color:#fff;border-color:#10303a}:root[data-look=night] .khead small{color:#b9cbd1}
-@media(max-width:760px){:root[data-look=night] #app{background:none}:root[data-look=night] #phead{padding:16px 16px 22px}:root[data-look=night] #side{border-bottom-color:#10303a}
-  :root[data-look=night] #nav{background:#10303a;border-top-color:#10303a}:root[data-look=night] #nav button[aria-current=page]{background:#ffffff14}}
 </style>
 <style id="ios">
 /* iOS look (21 Dec 2026): light grey ground, white rounded cards with soft shadows, big bold titles,
@@ -316,8 +302,8 @@ th{font-size:12.5px;letter-spacing:.02em}th,td{border-bottom-color:#EDEDF2}
 .hero .hbtn{border-radius:16px;min-height:54px;color:#0B5F5C;font-size:17px}.hb{padding:5px 11px}
 /* the big tile on the target dashboard */
 .kt.hero{border-radius:20px;padding:16px 18px}
-:root:not([data-look=night]) .kt.hero :is(.kl,.kv,.kvs,.ks,.ks b,.st,.st.ok,.st.bad,.st.wait){color:#fff}
-:root:not([data-look=night]) .kt.hero .meter{background:#ffffff38}:root:not([data-look=night]) .kt.hero .meter i{background:#fff}:root:not([data-look=night]) .kt.hero .meter b{background:#FFD45A}
+.kt.hero :is(.kl,.kv,.kvs,.ks,.ks b,.st,.st.ok,.st.bad,.st.wait){color:#fff}
+.kt.hero .meter{background:#ffffff38}.kt.hero .meter i{background:#fff}.kt.hero .meter b{background:#FFD45A}
 
 /* outlet cards on Emon's home */
 .ot{overflow:hidden}.ot>div:first-child{padding:18px 18px 2px}.ot h2::before{width:12px;height:12px}.ot .ln{border-top-color:#EDEDF2}
@@ -374,8 +360,55 @@ th{font-size:12.5px;letter-spacing:.02em}th,td{border-bottom-color:#EDEDF2}
   .doors{border-radius:18px}
 }
 @media (prefers-reduced-motion:reduce){button:active{transform:none}}
-:root[data-look=night] .hero::before,:root[data-look=night] .hero::after{display:none}
-@media(max-width:760px){:root[data-look=night] #side::before{background:#10303a}}
+/* Dark look (iPhone dark mode): black ground, #1C1C1E cards, bright mint accents. Chosen with the Look button
+   or on the Profile page; a phone or computer that has never chosen follows its own dark setting. */
+:root[data-look=night]{color-scheme:dark;--bg:#000;--line:#38383A;--line2:#2C2C2E;--ink:#F5F5F7;--mut:#A1A1A8;--b:#2FD1A6;--bh:#26B892;--bt:#12382F;--bd:#5EE0BD;--fld:#6C6C70;--good:#32D74B;--bad:#FF6961;--fill:rgba(118,118,128,.24);--card:none}
+:root[data-look=night] [data-o=Shapleza]{--o:#3B82F6;--ot:#11264A}:root[data-look=night] [data-o=Charduani]{--o:#EC4899;--ot:#3A1226}:root[data-look=night] [data-o=Nachnapara]{--o:#F08A24;--ot:#3A2410}
+:root[data-look=night] [data-o=Emon]{--o:#22B893;--ot:#0F2E27}:root[data-look=night] [data-o=Staff]{--o:#30D158;--ot:#12301B}:root[data-look=night] [data-o=Bank]{--o:#40C8E0;--ot:#0E2C33}
+:root[data-look=night] body{background:#000;color:var(--ink)}
+:root[data-look=night] :is(.slip,.ot,.tot>div,.pay,.rowx,.scroll,.dcard,.tgt,.ntc,.mkc,.acal,.pfw,.bkf,.cib,.cih,.kgrid>div,.fp,.gsf,.attt,.doors,.door,.pf fieldset,.send,.byec,.tip){background:#1C1C1E;color:var(--ink);box-shadow:none}
+:root[data-look=night] #pinf{background:#1C1C1E;box-shadow:none}
+:root[data-look=night] :is(.item,.kt,.cd,.attt th){background:#2C2C2E}:root[data-look=night] .cd.s-off{background:#151517}
+:root[data-look=night] :is(input,select,textarea){background:#2C2C2E;color:var(--ink);border-color:var(--fld)}
+:root[data-look=night] .item :is(input,select){background:#1C1C1E}
+:root[data-look=night] input.ok{background:#10261A}:root[data-look=night] :is(input.no,select.no){background:#2A1514}
+:root[data-look=night] :is(th,td,.ot .ln,.ln,.spr,.mqr,.scw+.scw){border-color:#38383A}
+/* colour cards keep their colours */
+:root[data-look=night] :is(.tgt.hero,.kt.hero){background:var(--grad);color:#fff}
+:root[data-look=night] .tot>div:first-child:not(.wt){background:linear-gradient(145deg,#4338CA 0%,#6D28D9 60%,#9333EA 100%);color:#ffffffe6}
+:root[data-look=night] .tot>div:nth-child(2):not(.wt){color:#64A8FF}:root[data-look=night] .tot>div:nth-child(3):not(.wt){color:#FFB25B}:root[data-look=night] .tot>div:nth-child(4):not(.wt){color:#D08CFF}
+:root[data-look=night] .hb:not(.late){color:#0B6B3F}
+/* notes, warnings, pills */
+:root[data-look=night] :is(.board,.tot .wt,.pfn,.mkey){background:#2A2417;color:#FFE3A3}:root[data-look=night] #prac{background:#2A2417;color:#FFE3A3;border-color:#4A3D20}:root[data-look=night] :is(.board>h2,.tot .wt .fig){color:#FFD479}:root[data-look=night] .mkey svg{color:#FFD479}
+:root[data-look=night] .warn{background:#2E1715}:root[data-look=night] .acts .n{background:#3A1D1B;color:#FF6961}
+:root[data-look=night] .pill,:root[data-look=night] .slip.ok .stat,:root[data-look=night] .bd.ok{background:#163A23;color:#32D74B}
+:root[data-look=night] .pill.no,:root[data-look=night] .slip.no .stat,:root[data-look=night] .bd.bad{background:#3A1D1B;color:#FF6961}
+:root[data-look=night] .bd.mid{background:#3A2A10;color:#FFC35C}:root[data-look=night] .stat,:root[data-look=night] .bd.wait{background:#2C2C2E;color:#D1D1D6}
+/* controls */
+:root[data-look=night] .seg button[aria-pressed=true]{background:#636366;color:#fff}
+:root[data-look=night] .mq button[aria-checked=true]{color:#0B0B0C}
+:root[data-look=night] :is(.scr:hover,.scr[aria-expanded=true],.door:hover,.door[aria-pressed=true]){background:#2C2C2E}
+:root[data-look=night] .door+.door{box-shadow:inset 66px 0 0 #1C1C1E,inset 0 .5px 0 #38383A}
+:root[data-look=night] .door:hover+.door{box-shadow:inset 66px 0 0 #1C1C1E,inset 0 .5px 0 #38383A}
+:root[data-look=night] .mkey button{background:var(--fill);border:0;color:var(--ink)}
+:root[data-look=night] :is(.sfoot button,#nav button){color:var(--ink)}:root[data-look=night] #bell.on{background:#12382F;color:#5EE0BD}
+:root[data-look=night] .chart .ax{stroke:#48484A}:root[data-look=night] .chart .cdot{stroke:#1C1C1E}
+:root[data-look=night] #toast{background:#3A3A3CF2}
+:root[data-look=night] .khead{background:#1C1C1ED9;border-bottom-color:#54545899}
+:root[data-look=night] ::selection{background:#2FD1A655}
+/* computer menu */
+@media(min-width:761px){
+  :root[data-look=night] #app{background:linear-gradient(90deg,#1C1C1E 0 247px,#38383A 247px 248px,transparent 248px)}
+  :root[data-look=night] #side{background:#1C1C1E;border-right-color:#38383A}
+  :root[data-look=night] #nav button:hover{background:#2C2C2E}
+}
+/* phone bars */
+@media(max-width:760px){
+  :root[data-look=night] #side{border-bottom-color:#545458A6}:root[data-look=night] #side::before{background:#1C1C1EDB}
+  :root[data-look=night] #nav{background:#161618E6;border-top-color:#545458A6}
+  :root[data-look=night] #nav button{color:#98989F}:root[data-look=night] #nav button[aria-current=page]{color:var(--b)}
+  :root[data-look=night] .send{background:#1C1C1EE6;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+}
 </style>
 <div id="app" hidden>
   <aside id="side">
@@ -440,9 +473,9 @@ $('pinf').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('go')
   catch(x){$('pine').textContent='No connection. Check the internet and try again.'}finally{busy=false;wait(false);$('go').classList.remove('ld');$('go').textContent='Open'}};
 function show(){$('login').hidden=true;$('app').hidden=false;idle=Date.now()}
 $('out').onclick=()=>lock();
-const LOOKS={mint:'Light',night:'Night header'},lookNow=()=>document.documentElement.dataset.look==='night'?'night':'mint';
-function setLook(k){k=k==='night'?'night':'mint';document.documentElement.dataset.look=k;try{localStorage.setItem('ob-look',k)}catch(e){}}
-try{setLook(localStorage.getItem('ob-look')||'mint')}catch(e){setLook('mint')}
+const LOOKS={mint:'Light',night:'Dark'},lookNow=()=>document.documentElement.dataset.look==='night'?'night':'mint';
+function setLook(k){k=k==='night'?'night':'mint';document.documentElement.dataset.look=k;try{document.querySelector('meta[name=theme-color]').content=k==='night'?'#000000':'#F2F2F7'}catch(e){}try{localStorage.setItem('ob-look',k)}catch(e){}}
+try{setLook(localStorage.getItem('ob-look')||(matchMedia('(prefers-color-scheme: dark)').matches?'night':'mint'))}catch(e){setLook('mint')}
 $('look').onclick=()=>{setLook(lookNow()==='night'?'mint':'night');if(tab==='pf')draw();toast('Look: '+LOOKS[lookNow()]+'. Tap the same button to change it back.')};
 $('bell').onclick=()=>{if(!busy)pushOn()};
 for(const n of ['input','click','keydown'])document.addEventListener(n,()=>idle=Date.now());
@@ -651,7 +684,7 @@ function vPf(){const p=S.pf||{},n=me.name,w=p.fn&&p.fn!==n;
   <label>Mobile <small>মোবাইল</small><input name="emo" type="tel" inputmode="tel" maxlength="16" placeholder="01712345678" value="${E(p.emo||'')}"></label></fieldset>
   <label>Blood group <small>রক্তের গ্রুপ</small><select name="bg"><option value="">Don't know</option>${opt(BG,p.bg)}</select></label>
   <button class="main" type="submit">Save profile / সংরক্ষণ করুন</button>${p.on?`<p class="sm">Last saved ${nice(p.on)}</p>`:''}</form></section>
-  <section class="sec"><h2>Look of the app <span class="bn">অ্যাপের রং</span></h2><p class="sm" style="margin:2px 0 10px">Only on this phone or computer. Change it any time.</p><div class="looks">${[['mint','Light','#0A7D6A'],['night','Night header','#10303a']].map(([k,t,c])=>`<button type="button" data-look="${k}" aria-pressed="${lookNow()===k}"><i style="background:${c}${k==='night'?';box-shadow:inset 0 -10px 0 #f2b63d':''}"></i>${t}</button>`).join('')}</div></section>`}
+  <section class="sec"><h2>Look of the app <span class="bn">অ্যাপের রং</span></h2><p class="sm" style="margin:2px 0 10px">Only on this phone or computer. Change it any time.</p><div class="looks">${[['mint','Light','#F2F2F7'],['night','Dark','#1C1C1E']].map(([k,t,c])=>`<button type="button" data-look="${k}" aria-pressed="${lookNow()===k}"><i style="background:${c}${k==='night'?';box-shadow:inset 0 -10px 0 #2FD1A6':';box-shadow:inset 0 -10px 0 #0A7D6A,inset 0 0 0 1px #C7C7CC'}"></i>${t}</button>`).join('')}</div></section>`}
 let UN=null;
 function vPfs(){const P=S.pf||[],by={},crew=S.pins||[];P.forEach(x=>by[x.n]=x);const w=P.filter(x=>x.fn&&x.fn!==x.n);
   return `<section class="sec"><h2>Staff profiles <span class="bn">প্রোফাইল</span></h2><p class="sm" style="margin:2px 0 12px">Each person fills their own profile on their staff page. ${crew.filter(c=>by[c.n]).length} of ${crew.length} filled. Only you see everyone's profile.</p>
